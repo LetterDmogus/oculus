@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "browser-agent-toolkit"
+version = "0.1.0"
+description = "Persistent Playwright browser tool package for agent workflows"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Project 2" }]
+dependencies = [
+  "playwright>=1.52.0"
+]
+
+[project.scripts]
+oculus = "browser_agent.main:main"
+oculus-server = "browser_agent.agent_server:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.package-data]
+browser_agent = ["*.md"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["browser_agent*"]
+exclude = ["tests*", "webapp*"]
